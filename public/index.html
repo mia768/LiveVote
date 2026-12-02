@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fa">
+  <title>LiveVote — онлайн-голосование</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>LiveVote</div>
+      <span id="connection" class="connection"><i></i><span>Подключение…</span></span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <h1>Голосование</h1>
+      <p>Выберите ответ и следите за результатами в реальном времени.</p>
+    </div>
+    <div class="grid">
+      <section class="card vote" aria-labelledby="question">
+        <p class="eyebrow">ТЕКУЩИЙ ОПРОС</p>
+        <h2 id="question"></h2>
+        <form id="vote-form">
+          <fieldset id="options" disabled><legend class="sr-only">Выберите один вариант ответа</legend></fieldset>
+          <button id="submit" disabled>Проголосовать <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="message" role="status">Подключаем голосование…</p>
+        </form>
+      </section>
+      <section class="card results" aria-labelledby="results-title">
+        <div class="results-head">
+          <span class="results-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div><h2 id="results-title">Результаты</h2><p>Распределение голосов</p></div>
+        </div>
+        <ul id="chart" class="chart"></ul>
+        <div class="total"><span>Всего голосов</span><strong id="total">—</strong></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

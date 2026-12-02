@@ -1,0 +1,15 @@
+{
+  "rules": {
+    "polls": {
+      "$pollId": {
+        "votes": {
+          ".read": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous'",
+          "$uid": {
+            ".write": "auth != null && auth.token.firebase.sign_in_provider === 'anonymous' && auth.uid === $uid && !data.exists() && newData.exists()",
+            ".validate": "newData.isString() && (newData.val() === 'nature' || newData.val() === 'home' || newData.val() === 'friends' || newData.val() === 'travel')"
+          }
+        }
+      }
+    }
+  }
+}
